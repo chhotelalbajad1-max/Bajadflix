@@ -1,0 +1,23 @@
+<resources>
+    <string name="app_name">BAJAD FLIX</string>
+    <string name="brand_wordmark">BAJAD FLIX</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_search">Search</string>
+    <string name="nav_watchlist">My List</string>
+    <string name="nav_profile">Profile</string>
+    <string name="hero_play">Play</string>
+    <string name="hero_resume">Resume</string>
+    <string name="hero_trailer">Trailer</string>
+    <string name="hero_close_trailer">Stop Preview</string>
+    <string name="section_continue_watching">Continue Watching</string>
+    <string name="section_trending_movies">Trending Movies</string>
+    <string name="section_tv_series">TV Series</string>
+    <string name="section_full_library">Full Library</string>
+    <string name="search_placeholder">Search titles, genres, cast…</string>
+    <string name="empty_watchlist_title">Your list is empty</string>
+    <string name="empty_watchlist_body">Save movies and series to watch them anytime and sync your progress.</string>
+    <string name="empty_search_title">No matching titles</string>
+    <string name="empty_search_body">Try a different keyword or clear the active genre filter.</string>
+    <string name="server_local_badge">LOCAL LIBRARY</string>
+    <string name="server_connected_badge">SERVER LIVE</string>
+</resources>

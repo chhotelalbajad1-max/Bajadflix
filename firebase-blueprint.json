@@ -1,0 +1,101 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated viewer profile isolated under /users/{userId}.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID matching path userId." },
+        "displayName": { "type": "string", "description": "Viewer display name." },
+        "email": { "type": "string", "description": "Google account email (private to owner)." },
+        "photoUrl": { "type": "string", "description": "Optional Google avatar URL." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp updated via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "displayName", "createdAt", "updatedAt"]
+    },
+    "WatchlistEntry": {
+      "title": "WatchlistEntry",
+      "description": "Saved movie or series bookmark for a user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "mediaId": { "type": "string", "description": "Catalog media identifier." },
+        "title": { "type": "string", "description": "Cached title label." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "mediaId", "title", "createdAt"]
+    },
+    "WatchProgressRecord": {
+      "title": "WatchProgressRecord",
+      "description": "Persisted playback resume state for a movie or TV episode.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "mediaId": { "type": "string", "description": "Catalog media identifier." },
+        "episodeId": { "type": "string", "description": "Optional TV episode identifier." },
+        "positionMs": { "type": "integer", "description": "Last saved playback position in milliseconds." },
+        "durationMs": { "type": "integer", "description": "Total stream duration in milliseconds." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp updated via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "mediaId", "positionMs", "durationMs", "createdAt", "updatedAt"]
+    },
+    "PlaybackPreferences": {
+      "title": "PlaybackPreferences",
+      "description": "User playback and server link preferences stored at /users/{userId}/preferences/settings.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "preferredSubtitleLang": { "type": "string", "enum": ["en", "hi", "off"], "description": "Default subtitle track code." },
+        "defaultPlaybackSpeed": { "type": "number", "description": "Default playback rate between 0.5 and 2.0." },
+        "autoPlayNext": { "type": "boolean", "description": "Auto-queue next TV episode." },
+        "serverUrl": { "type": "string", "description": "Optional self-hosted BAJAD FLIX server URL." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp updated via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "preferredSubtitleLang", "defaultPlaybackSpeed", "autoPlayNext", "createdAt", "updatedAt"]
+    },
+    "CatalogOverride": {
+      "title": "CatalogOverride",
+      "description": "Per-user catalog metadata customization and visibility toggle.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "mediaId": { "type": "string", "description": "Catalog media identifier." },
+        "title": { "type": "string", "description": "Custom display title." },
+        "synopsis": { "type": "string", "description": "Custom synopsis." },
+        "releaseYear": { "type": "integer", "description": "Release year." },
+        "rating": { "type": "number", "description": "Numeric rating 0.0 to 10.0." },
+        "genresCsv": { "type": "string", "description": "Comma-separated genre tags." },
+        "featured": { "type": "boolean", "description": "Whether title is highlighted on Home hero." },
+        "visible": { "type": "boolean", "description": "Whether title is visible in discovery carousels." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp updated via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "mediaId", "title", "synopsis", "releaseYear", "rating", "genresCsv", "featured", "visible", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private owner-only user profile document."
+    },
+    "/users/{userId}/watchlist/{mediaId}": {
+      "schema": { "$ref": "#/entities/WatchlistEntry" },
+      "description": "Owner-only saved watchlist bookmarks."
+    },
+    "/users/{userId}/progress/{mediaId}": {
+      "schema": { "$ref": "#/entities/WatchProgressRecord" },
+      "description": "Owner-only Continue Watching playback progress records."
+    },
+    "/users/{userId}/preferences/{prefId}": {
+      "schema": { "$ref": "#/entities/PlaybackPreferences" },
+      "description": "Owner-only playback and self-hosted server preferences."
+    },
+    "/users/{userId}/catalog_overrides/{mediaId}": {
+      "schema": { "$ref": "#/entities/CatalogOverride" },
+      "description": "Owner-only catalog metadata edits and visibility toggles."
+    }
+  }
+}

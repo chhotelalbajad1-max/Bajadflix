@@ -1,0 +1,6 @@
+{
+  "name": "BAJAD FLIX",
+  "description": "Cinema-first movie and TV series streaming app with custom player, subtitles, watch progress, and self-hosted media server tools.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

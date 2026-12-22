@@ -1,0 +1,20 @@
+{
+  "name": "bajad-flix-backend",
+  "version": "1.0.0",
+  "description": "BAJAD FLIX self-hosted media streaming REST API",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "scan": "node -e \"require('./src/services/scannerService').scanLibrary().then(r=>console.log(r))\"",
+    "admin:cli": "node ../scripts/cli-admin.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
